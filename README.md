@@ -214,14 +214,3 @@ postgres/
 
 This is a learning/portfolio project, not a hardened public SaaS. It intentionally has no user authentication or multi-tenant authorization. Do not expose it publicly as-is. Before production use, add authentication, authorization, endpoint ownership, secret rotation, SSRF protections (including DNS/IP validation and redirect restrictions), rate limits, request-size controls, queue/database observability, and a transactional outbox. The built-in `/dev/receiver` is for local testing only.
 
-## Interview topics to understand
-
-- Why use a queue instead of making outbound HTTP calls inside the event API request?
-- What is the difference between a queue and a database?
-- What is exponential backoff, and why is it useful?
-- Why can webhook delivery be at-least-once rather than exactly-once?
-- What is idempotency, and how should a receiver implement it?
-- How does HMAC-SHA256 signing work?
-- What happens if Redis is unavailable after the event has been committed?
-- What is the transactional outbox pattern?
-- Why are delivery attempts stored separately from the current delivery status?
