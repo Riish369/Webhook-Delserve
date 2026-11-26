@@ -210,7 +210,5 @@ postgres/
 5. **HMAC authenticates the payload.** The receiver can verify that the body was signed by a party holding the endpoint secret and was not modified in transit.
 6. **A transaction creates the event and its delivery records.** Queue jobs are added after the database transaction commits. For a production-grade system, consider the transactional outbox pattern to close the small failure window between committing database rows and publishing queue jobs.
 
-## Scope and production hardening
 
-This is a learning/portfolio project, not a hardened public SaaS. It intentionally has no user authentication or multi-tenant authorization. Do not expose it publicly as-is. Before production use, add authentication, authorization, endpoint ownership, secret rotation, SSRF protections (including DNS/IP validation and redirect restrictions), rate limits, request-size controls, queue/database observability, and a transactional outbox. The built-in `/dev/receiver` is for local testing only.
 
